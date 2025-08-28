@@ -32,7 +32,6 @@ public class SpringSecurityDemoTp2Application {
 
         System.out.println();
 
-        //tp2b
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
         String hash1 = encoder.encode("toto");
@@ -49,7 +48,7 @@ public class SpringSecurityDemoTp2Application {
         System.out.println(encoder.matches("toto", totohaseh));
         System.out.println(encoder.matches("toto", newotohash));
 
-        //tp2d
+        //tp2c
         System.out.println("\n===== PARTIE 1 : ANALYSE JWT =====");
 
         String jwtToAnalyze = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJKZSBuZSBzYWlzIHBhcyIsIm1lc3NhZ2UiOiLDoCBtb2kgbcOqbWUiLCJtZXNzYWdlLWNhY2jDqSI6InRyYXZhaWxsZSwgw6dhIGZpbml0IHRvdWpvdXJzIHBhciBwYXllciIsImxodW1vdXIiOiJqJ2VzdCBpbXBvcnRhbnQiLCJpYXQiOjE3NDQ4MzE5MTV9.wdaFguIzdkNKgVaYmSg5jHgYCDenufwjlJEL7T42fLA";
@@ -96,7 +95,7 @@ public class SpringSecurityDemoTp2Application {
         SpringApplication.run(SpringSecurityDemoTp2Application.class, args);
     }
 
-    //Tp2d
+    //Tp2c
     public static void analyzeJwt(String jwt, String secretKey) {
         try {
             SecretKey key = Keys.hmacShaKeyFor(secretKey.getBytes(StandardCharsets.UTF_8));
